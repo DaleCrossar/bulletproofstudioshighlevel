@@ -1,0 +1,123 @@
+<!--
+  THE MEMORY ROOM · AD FUNNEL · PAGE 2 OF 3: "WOULD YOU LIKE TO BOOK YOUR TIME SLOT NOW?"
+  Suggested GHL page path: /story-call-book
+  Paste this whole file into one Custom Code element on a blank GHL page.
+  People arrive here straight after sending the form on page 1.
+  Edit the CONFIG block near the bottom if you use a different calendar.
+-->
+<style>
+.mr.mrf section { padding: clamp(40px, 6vw, 80px) 0; }
+.mrf .topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+.mrf .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.mrf .topbar img { height: 46px; width: auto; }
+.mrf .topbar a { text-decoration: none; font-weight: 600; font-size: .92rem; }
+.mrf .ok { display: inline-flex; align-items: center; gap: 10px; background: var(--lamp-soft); border: 1px solid #e4c9a8; color: #5a3615; border-radius: 999px; padding: 9px 16px 9px 12px; font-size: .92rem; font-weight: 600; margin-bottom: 22px; }
+.mrf .ok::before { content: ""; width: 9px; height: 5px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg) translateY(-2px); }
+.mrf .slot { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.mrf .slot h1 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); }
+.mrf .slot .ticks li { font-size: .98rem; }
+.mrf .skip { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.mrf .skip p { color: var(--muted); font-size: .96rem; margin-bottom: 12px; }
+.mrf .skip button { font: 600 .98rem/1 var(--font-body); background: transparent; border: 1.5px solid var(--fg); color: var(--fg); border-radius: 999px; padding: 14px 22px; cursor: pointer; }
+.mrf .skip button:hover { background: rgba(127,110,90,.1); }
+.mrf .later { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(24px, 4vw, 40px); }
+.mrf .later h2 { font-size: clamp(1.6rem, 2.8vw, 2.1rem); }
+.mrf [hidden] { display: none !important; }
+.mrf .foot { background: var(--ink); color: var(--on-ink-muted); padding: 28px 0; font-size: .86rem; text-align: center; }
+.mrf .foot a { color: var(--on-ink-muted); }
+@media (max-width: 900px) { .mrf .slot { grid-template-columns: 1fr; } }
+</style>
+
+<div class="mr mrf">
+  <div class="topbar">
+    <div class="wrap">
+      <img src="https://assets.cdn.filesafe.space/Be4bHlDSqBDma6YVio0q/media/6ad7e0e3436f78fefbcad193.png" alt="The Memory Room" width="700" height="340">
+      <a href="tel:+447888869284">07888 869284</a>
+    </div>
+  </div>
+
+  <main>
+  <section>
+    <div class="wrap slot">
+      <div>
+        <span class="ok">We&rsquo;ve got your details</span>
+        <h1><span id="mrf-hi">Would</span> you like to book your time slot just now?</h1>
+        <p class="lead">Pick a time that suits you and your story call is locked in. It takes about 20 seconds, and it means you&rsquo;re not waiting on us to catch you.</p>
+        <ul class="ticks">
+          <li>A relaxed 30-minute call with a story producer</li>
+          <li>Which film suits your family, with clear prices</li>
+          <li>No commitment and no hard sell</li>
+        </ul>
+        <div class="skip" id="mrf-skip">
+          <p>Rather not pick a time just now?</p>
+          <button type="button" id="mrf-skip-btn">No thanks, just call me</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="calendar-embed" id="mrf-cal">
+          <iframe id="mrf-cal-frame" title="Book your story call" style="width:100%;min-height:760px;border:none;overflow:hidden;" scrolling="no"></iframe>
+        </div>
+        <div class="later" id="mrf-later" hidden>
+          <span class="eyebrow">All sorted</span>
+          <h2>We&rsquo;ll call you <span id="mrf-when">at the time you chose</span>.</h2>
+          <p>One of our story producers will ring from <strong>07888 869284</strong>, so you know it&rsquo;s us. If you miss us we&rsquo;ll try again and send you a text.</p>
+          <p>While you wait, see what these conversations become.</p>
+          <div class="btn-row">
+            <a class="btn btn-ink" href="/stories">Watch real stories</a>
+            <button type="button" class="btn btn-ghost" id="mrf-undo">Pick a time after all</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <div class="foot">
+    <div class="wrap">© 2026 The Memory Room Experience · <a href="/privacy-policy">Privacy</a> · <a href="/terms">Terms</a> · <a href="#" onclick="if(window.mrCookieSettings){mrCookieSettings();}return false;">Cookie settings</a></div>
+  </div>
+</div>
+
+<script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+<script>
+(function () {
+  /* ============================ CONFIG: EDIT THESE ============================ */
+  var CONFIG = {
+    // Your GHL booking calendar. This is the existing "Free story call" calendar.
+    // In that calendar's settings set: Forms & Payment > Confirmation page > Redirect URL
+    //   https://thememoryroomexperience.co.uk/story-call-booked
+    CALENDAR_URL: 'https://api.leadconnectorhq.com/widget/booking/zxuOKbkLowbHrLYL7Bod'
+  };
+  /* ============================================================================ */
+
+  var lead = {};
+  try { lead = JSON.parse(sessionStorage.getItem('mr_lead') || '{}'); } catch (e) {}
+
+  // Greet them by name and pre-fill the calendar so they don't type their details twice.
+  // The details go to the calendar frame only. They are never put in this page's address.
+  if (lead.first_name) document.getElementById('mrf-hi').textContent = lead.first_name + ', would';
+  var p = new URLSearchParams();
+  if (lead.first_name) p.set('first_name', lead.first_name);
+  if (lead.last_name) p.set('last_name', lead.last_name);
+  if (lead.email) p.set('email', lead.email);
+  if (lead.phone) p.set('phone', lead.phone);
+  var q = p.toString();
+  document.getElementById('mrf-cal-frame').src = CONFIG.CALENDAR_URL + (q ? '?' + q : '');
+
+  if (lead.callback_time) {
+    var days = { 'Weekdays': 'on a weekday', 'Weekends': 'at the weekend', 'Any day': '' }[lead.callback_days] || '';
+    var time = lead.callback_time.replace(/^(\w+) \((.+)\)$/, function (_, part, hrs) { return 'in the ' + part.toLowerCase() + ', ' + hrs; });
+    document.getElementById('mrf-when').textContent = (time + (days ? ', ' + days : '')).replace(/\s+/g, ' ');
+  }
+
+  // "No thanks, just call me": keeps the call-back preference they gave on the form.
+  var cal = document.getElementById('mrf-cal'), later = document.getElementById('mrf-later'), skip = document.getElementById('mrf-skip');
+  document.getElementById('mrf-skip-btn').addEventListener('click', function () {
+    cal.hidden = true; skip.hidden = true; later.hidden = false;
+    later.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (window.gtag) gtag('event', 'story_call_skipped_booking');
+    if (window.fbq) fbq('trackCustom', 'CallbackPreferred');
+  });
+  document.getElementById('mrf-undo').addEventListener('click', function () { later.hidden = true; cal.hidden = false; skip.hidden = false; });
+})();
+</script>

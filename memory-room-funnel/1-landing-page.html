@@ -1,0 +1,465 @@
+<!--
+  THE MEMORY ROOM · AD FUNNEL · PAGE 1 OF 3: LANDING PAGE WITH LEAD FORM
+  Suggested GHL page path: /story-call
+  Paste this whole file into one Custom Code element on a blank GHL page.
+  It relies on the site-wide Head/Footer tracking code already on thememoryroomexperience.co.uk
+  (shared .mr styles, cookie banner, Meta Pixel 24983660184648954, GA4).
+
+  The only thing you must edit is the CONFIG block near the bottom of this file.
+-->
+<style>
+/* Funnel-only styles. Everything is scoped under .mrf so nothing else on the site changes. */
+.mr.mrf section { padding: clamp(56px, 8vw, 104px) 0; }
+.mrf .topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+.mrf .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.mrf .topbar img { height: 46px; width: auto; }
+.mrf .topbar .meta { display: flex; align-items: center; gap: 20px; font-size: .92rem; }
+.mrf .topbar .meta .stars { color: var(--lamp); letter-spacing: 2px; }
+.mrf .topbar a { text-decoration: none; font-weight: 600; }
+@media (max-width: 620px) { .mrf .topbar .meta .g { display: none; } }
+
+/* Hero: promise on the left, form on the right */
+.mr.mrf .lp-hero { position: relative; background: var(--ink); color: var(--on-ink); padding: clamp(40px, 6vw, 84px) 0 clamp(48px, 7vw, 96px); overflow: hidden; }
+.mrf .lp-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; opacity: .5; }
+.mrf .lp-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,11,8,.93) 0%, rgba(14,11,8,.74) 55%, rgba(14,11,8,.55) 100%); }
+.mrf .lp-hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.mrf .lp-hero .eyebrow { color: #e3ab74; }
+.mrf .lp-hero h1 { font-size: clamp(2.15rem, 4.7vw, 3.9rem); color: var(--on-ink); }
+.mrf .lp-hero .lead { color: #e4d9c8; }
+.mrf .promise { list-style: none; padding: 0; margin: 26px 0 0; }
+.mrf .promise li { position: relative; padding: 9px 0 9px 32px; color: #efe6d8; }
+.mrf .promise li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 14px; height: 8px; border-left: 2px solid #e3ab74; border-bottom: 2px solid #e3ab74; transform: rotate(-45deg); }
+.mrf .trust { margin-top: 26px; font-size: .95rem; color: var(--on-ink-muted); }
+.mrf .trust .stars { color: #e3ab74; letter-spacing: 2px; margin-right: 8px; }
+@media (max-width: 900px) {
+  .mrf .lp-hero .wrap { grid-template-columns: 1fr; }
+  .mrf .lp-hero::after { background: rgba(14,11,8,.86); }
+}
+@media (max-width: 600px) {
+  /* Keep the form close to the top on phones */
+  .mr.mrf .lp-hero { padding-top: 28px; }
+  .mrf .lp-hero .lead { display: none; }
+  .mrf .lp-hero .eyebrow { margin-bottom: 12px; }
+  .mrf .promise { margin-top: 14px; }
+  .mrf .promise li { padding: 5px 0 5px 30px; font-size: .97rem; }
+  .mrf .promise li::before { top: 13px; }
+  .mrf .trust { margin-top: 14px; font-size: .9rem; }
+}
+
+/* Form card */
+.mrf .card { background: var(--surface); color: var(--fg); border-radius: 18px; padding: clamp(22px, 3vw, 34px); box-shadow: 0 30px 70px -30px rgba(0,0,0,.7); scroll-margin-top: 16px; }
+.mrf .card h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: 6px; }
+.mrf .card .sub { color: var(--muted); font-size: .96rem; margin-bottom: 18px; }
+.mrf .progress { display: flex; gap: 6px; margin-bottom: 20px; }
+.mrf .progress i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
+.mrf .progress i.on { background: var(--lamp); }
+.mrf fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.mrf legend, .mrf label.lbl { display: block; font-weight: 600; font-size: .95rem; margin: 0 0 8px; padding: 0; }
+.mrf .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mrf .chips label { position: relative; cursor: pointer; }
+.mrf .chips input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.mrf .chips span { display: block; padding: 11px 15px; border: 1.5px solid var(--line); border-radius: 999px; font-size: .95rem; background: #fff; transition: border-color .15s, background .15s, color .15s; }
+.mrf .chips input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.mrf .chips input:focus-visible + span { outline: 2px solid var(--lamp); outline-offset: 2px; }
+.mrf .chips small { display: block; font-size: .78rem; opacity: .75; }
+.mrf .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mrf .field { margin-bottom: 14px; }
+.mrf .field input { width: 100%; font: 400 1rem/1.3 var(--font-body); color: var(--fg); background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 14px; }
+.mrf .field input:focus { outline: 0; border-color: var(--lamp); box-shadow: 0 0 0 3px var(--lamp-soft); }
+.mrf .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.mrf .card .btn { width: 100%; border: 0; font-size: 1.05rem; padding: 19px 24px; }
+.mrf .card .btn[disabled] { opacity: .6; cursor: wait; }
+.mrf .back { background: none; border: 0; padding: 0; margin: 14px auto 0; display: block; font: inherit; font-size: .9rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.mrf .fine { font-size: .8rem; color: var(--muted); margin: 14px 0 0; text-align: center; }
+.mrf .err { display: none; background: #fbeae6; border: 1px solid #e0a595; color: #7a2a17; border-radius: 10px; padding: 12px 14px; font-size: .92rem; margin-bottom: 14px; }
+.mrf .err.show { display: block; }
+.mrf [hidden] { display: none !important; }
+@media (max-width: 420px) { .mrf .row2 { grid-template-columns: 1fr; gap: 0; } }
+
+/* Proof strip */
+.mr.mrf .strip { background: var(--paper-2); padding: 22px 0; }
+.mrf .strip .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; font-size: .95rem; font-weight: 500; }
+.mrf .strip span::before { content: "\2726"; color: var(--lamp); margin-right: 9px; }
+
+/* Value stack and guarantee */
+.mrf .stack { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(24px, 4vw, 44px); }
+.mrf .stack .ticks { margin-top: 8px; }
+.mrf .stack .ticks li strong { display: block; }
+.mrf .stack .ticks li span { color: var(--muted); font-size: .96rem; }
+.mrf .total { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.mrf .total .amt { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1; }
+.mrf .total small { color: var(--muted); font-size: .92rem; }
+.mrf .guarantee { margin-top: 22px; border: 1.5px solid var(--lamp); background: var(--lamp-soft); border-radius: var(--r); padding: 22px 24px; }
+.mrf .guarantee h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.mrf .guarantee p { margin: 0; font-size: .98rem; }
+.mrf .cta-center { text-align: center; margin-top: 36px; }
+.mrf .cta-center small { display: block; margin-top: 12px; color: var(--muted); font-size: .9rem; }
+.mrf .ink .cta-center small { color: var(--on-ink-muted); }
+.mrf .steps3 { grid-template-columns: repeat(4, 1fr); }
+.mrf .foot { background: var(--ink); color: var(--on-ink-muted); padding: 28px 0 96px; font-size: .86rem; text-align: center; }
+.mrf .foot a { color: var(--on-ink-muted); }
+
+/* Sticky call-to-action on phones */
+.mrf .sticky { display: none; }
+@media (max-width: 900px) {
+  .mrf .sticky { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(244,237,226,.96); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s; }
+  .mrf .sticky.show { transform: none; }
+  .mrf .sticky .btn { width: 100%; }
+}
+</style>
+
+<div class="mr mrf">
+
+  <div class="topbar">
+    <div class="wrap">
+      <img src="https://assets.cdn.filesafe.space/Be4bHlDSqBDma6YVio0q/media/6ad7e0e3436f78fefbcad193.png" alt="The Memory Room" width="700" height="340">
+      <div class="meta">
+        <span class="g"><span class="stars">★★★★★</span> 5.0 on Google</span>
+        <a href="tel:+447888869284">07888 869284</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+  <!-- 1. THE PROMISE + THE FORM -->
+  <section class="lp-hero">
+    <img src="https://assets.cdn.filesafe.space/Be4bHlDSqBDma6YVio0q/media/6ad7e0e4c5c884efe3ef0027.jpg" alt="" width="1800" height="1013" fetchpriority="high">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Life story films · Motherwell &amp; across Scotland</span>
+        <h1>Their whole life story on film, in their own voice, finished within a week.</h1>
+        <p class="lead">One relaxed, guided conversation in our studio or their own home. No scripts, no acting, nothing to prepare. We do everything else.</p>
+        <ul class="promise">
+          <li>A carefully edited 4K film your family keeps for generations</li>
+          <li>From £295, with Klarna or split between the family</li>
+          <li>£100 deposit, fully refundable for 14 days</li>
+        </ul>
+        <p class="trust"><span class="stars">★★★★★</span>5.0 on Google, from every family we&rsquo;ve filmed</p>
+      </div>
+
+      <div class="card" id="story-call">
+        <form id="mrf-form" novalidate>
+          <div class="progress" aria-hidden="true"><i class="on"></i><i id="mrf-p2"></i></div>
+
+          <!-- Step 1: about the story -->
+          <div id="mrf-s1">
+            <h2>Start with a free story call</h2>
+            <p class="sub">Two quick questions, then tell us when to ring. Takes under a minute.</p>
+
+            <fieldset>
+              <legend>Whose story would you like to capture?</legend>
+              <div class="chips">
+                <label><input type="radio" name="story_for" value="A parent" required><span>A parent</span></label>
+                <label><input type="radio" name="story_for" value="A grandparent"><span>A grandparent</span></label>
+                <label><input type="radio" name="story_for" value="My partner and me"><span>My partner and me</span></label>
+                <label><input type="radio" name="story_for" value="My own story"><span>My own</span></label>
+                <label><input type="radio" name="story_for" value="Someone else"><span>Someone else</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>When would you like to film?</legend>
+              <div class="chips">
+                <label><input type="radio" name="filming_timeline" value="As soon as possible" required><span>As soon as possible</span></label>
+                <label><input type="radio" name="filming_timeline" value="In the next 1 to 3 months"><span>Next 1 to 3 months</span></label>
+                <label><input type="radio" name="filming_timeline" value="It is a gift for a set date"><span>It&rsquo;s a gift for a date</span></label>
+                <label><input type="radio" name="filming_timeline" value="Just finding out more"><span>Just finding out more</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Where would we film?</legend>
+              <div class="chips">
+                <label><input type="radio" name="filming_location" value="Motherwell studio" required><span>Your Motherwell studio</span></label>
+                <label><input type="radio" name="filming_location" value="At home in Scotland"><span>At home in Scotland</span></label>
+                <label><input type="radio" name="filming_location" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+
+            <div class="err" id="mrf-e1" role="alert">Please choose an answer for each question.</div>
+            <button type="button" class="btn btn-primary" id="mrf-next">Continue</button>
+            <p class="fine">Free 30-minute call. No commitment, no hard sell.</p>
+          </div>
+
+          <!-- Step 2: contact details and call-back preference -->
+          <div id="mrf-s2" hidden>
+            <h2>Where shall we call you?</h2>
+            <p class="sub">One of our story producers will ring you at the time you choose.</p>
+
+            <div class="row2">
+              <div class="field"><label class="lbl" for="mrf-fn">First name</label><input id="mrf-fn" name="first_name" type="text" autocomplete="given-name" required></div>
+              <div class="field"><label class="lbl" for="mrf-ln">Last name</label><input id="mrf-ln" name="last_name" type="text" autocomplete="family-name" required></div>
+            </div>
+            <div class="field"><label class="lbl" for="mrf-ph">Mobile number</label><input id="mrf-ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07…" required></div>
+            <div class="field"><label class="lbl" for="mrf-em">Email</label><input id="mrf-em" name="email" type="email" autocomplete="email" required></div>
+
+            <fieldset>
+              <legend>When is the best time to call you?</legend>
+              <div class="chips">
+                <label><input type="radio" name="callback_time" value="Morning (9am to 12pm)" required><span>Morning<small>9am to 12pm</small></span></label>
+                <label><input type="radio" name="callback_time" value="Afternoon (12pm to 5pm)"><span>Afternoon<small>12pm to 5pm</small></span></label>
+                <label><input type="radio" name="callback_time" value="Evening (5pm to 8pm)"><span>Evening<small>5pm to 8pm</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Which days suit you?</legend>
+              <div class="chips">
+                <label><input type="radio" name="callback_days" value="Weekdays" required><span>Weekdays</span></label>
+                <label><input type="radio" name="callback_days" value="Weekends"><span>Weekends</span></label>
+                <label><input type="radio" name="callback_days" value="Any day"><span>Any day</span></label>
+              </div>
+            </fieldset>
+
+            <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+
+            <div class="err" id="mrf-e2" role="alert"></div>
+            <button type="submit" class="btn btn-primary" id="mrf-submit">Request my call back</button>
+            <button type="button" class="back" id="mrf-back">Back</button>
+            <p class="fine">We&rsquo;ll only use your details to contact you about your enquiry. <a href="/privacy-policy">Privacy policy</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROOF STRIP -->
+  <div class="strip" role="list">
+    <div class="wrap">
+      <span role="listitem">No acting, no scripts</span>
+      <span role="listitem">Private to your family</span>
+      <span role="listitem">First draft in 24 to 72 hours</span>
+      <span role="listitem">Every film arrives in a keepsake box</span>
+    </div>
+  </div>
+
+  <!-- 3. THE PROBLEM -->
+  <section class="ink hook">
+    <div class="wrap narrow reveal">
+      <span class="eyebrow">Why families do this now</span>
+      <blockquote>Most of the time, we only hear someone&rsquo;s whole story at their funeral.</blockquote>
+      <p>We catch fragments over the years. Stories half heard, details forgotten. Then one day you realise what you never asked, and there is nobody left to tell you. Everyone who comes to The Memory Room says the same thing: they didn&rsquo;t want to look back and wish they&rsquo;d pressed record.</p>
+    </div>
+  </section>
+
+  <!-- 4. PROOF: A REAL STORY -->
+  <section>
+    <div class="wrap feature">
+      <div class="video reveal" data-yt="fRZyfIc2eKk" data-title="David and Dennis" role="button" tabindex="0" aria-label="Play David and Dennis's story">
+        <img src="https://assets.cdn.filesafe.space/Be4bHlDSqBDma6YVio0q/media/6ad7e0e3989628c77aafa39a.jpg" alt="David and his grandad Dennis on the sofa with David's baby son" loading="lazy" width="1280" height="720">
+        <span class="play" aria-hidden="true"></span>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">A real Memory Room story</span>
+        <p class="pull">&ldquo;It&rsquo;s 60 years. It&rsquo;s still bloody good.&rdquo;</p>
+        <p class="pull-by">Dennis, 92, talking to his grandson David about the love of his life</p>
+        <p>When David became a dad, he knew his son would never grow up with his grandad the way he had. So they sat down together: a wartime childhood, serving in Korea, and 60 years of marriage. One day David&rsquo;s son will press play and meet the man his dad calls his hero.</p>
+        <div class="btn-row"><a class="btn btn-ink" href="#story-call">Capture their story</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW IT WORKS -->
+  <section class="ink">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>We handle everything. They just talk.</h2>
+        <p class="lead">Most people tell us they&rsquo;re &ldquo;not good on camera&rdquo;. Within a few minutes they&rsquo;ve forgotten it&rsquo;s there.</p>
+      </div>
+      <div class="steps steps3">
+        <div class="step reveal"><h3>A free story call</h3><p>We ring you at the time you choose. Who the story is for, what matters most, and where you&rsquo;d like to film.</p></div>
+        <div class="step reveal"><h3>We shape the questions</h3><p>A gentle structure for the conversation, and we meet the storyteller beforehand so nobody is nervous on the day.</p></div>
+        <div class="step reveal"><h3>Filming day</h3><p>In our Motherwell studio or at home. We bring the lights, cameras and sound. You simply have a conversation.</p></div>
+        <div class="step reveal"><h3>Your film and keepsake</h3><p>First draft within 24 to 72 hours. The finished film within a week, on a USB in a keepsake box.</p></div>
+      </div>
+      <div class="cta-center reveal"><a class="btn btn-primary" href="#story-call">Request my free story call</a><small>Takes under a minute. No commitment.</small></div>
+    </div>
+  </section>
+
+  <!-- 6. THE OFFER: EVERYTHING YOU GET, PRICE, RISK REVERSAL -->
+  <section>
+    <div class="wrap narrow">
+      <div class="center reveal">
+        <span class="eyebrow">What you get</span>
+        <h2>Something to hold, not just a link</h2>
+        <p class="lead">Every film is made to last longer than a phone, a cloud account or a hard drive in a drawer.</p>
+      </div>
+      <div class="stack reveal" style="margin-top:40px">
+        <ul class="ticks">
+          <li><strong>A guided, filmed conversation</strong><span>Up to 60 minutes in the studio, or up to 2 hours with the Signature Story.</span></li>
+          <li><strong>Questions planned for you</strong><span>Our tried-and-tested question set and a call beforehand, so the memories are already flowing.</span></li>
+          <li><strong>A full professional crew</strong><span>Lighting, cameras and broadcast-quality sound. Their only job is to talk.</span></li>
+          <li><strong>A carefully edited film in 4K</strong><span>With up to two rounds of changes until it&rsquo;s right.</span></li>
+          <li><strong>A USB in a keepsake box</strong><span>Made to be kept, not lost in a drawer of cables.</span></li>
+          <li><strong>A private family link</strong><span>So everyone can watch and download it, wherever they live.</span></li>
+        </ul>
+        <div class="total">
+          <div><div class="amt">from £295</div><small>The Studio Story £295 · The Signature Story £595</small></div>
+          <small>Pay with Klarna, or split it between the family</small>
+        </div>
+        <div class="guarantee">
+          <h3>Nothing to lose by reserving a date</h3>
+          <p>Your £100 deposit is fully refundable for 14 days. After that, if life gets in the way, we&rsquo;ll happily move your date. And your film is never shared publicly unless you ask us to.</p>
+        </div>
+      </div>
+      <div class="cta-center reveal"><a class="btn btn-primary" href="#story-call">Request my free story call</a><small>We&rsquo;ll talk you through which film suits your family, with clear prices.</small></div>
+    </div>
+  </section>
+
+  <!-- 7. MORE PROOF: REVIEWS -->
+  <section style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">Kind words</span>
+        <h2>&ldquo;I wish we&rsquo;d done this sooner&rdquo;</h2>
+        <p class="rating"><span class="stars">★★★★★</span>5.0 on Google, from every family we&rsquo;ve filmed</p>
+      </div>
+      <div class="reviews">
+        <figure class="review reveal"><div class="stars">★★★★★</div><blockquote>From the very first message, the experience was exceptional. It never felt like being filmed! … The care, professionalism and attention to detail were world-class.</blockquote><figcaption>Sam &amp; Naomi<span>Filmed at home</span></figcaption></figure>
+        <figure class="review reveal"><div class="stars">★★★★★</div><blockquote>I was able to tell her things she hadn&rsquo;t known about my parents and grandparents and what it was like growing up in the 60&rsquo;s… Such a wonderful and cathartic thing to do!</blockquote><figcaption>Moira &amp; Gill<span>Cooking with Mum</span></figcaption></figure>
+        <figure class="review reveal"><div class="stars">★★★★★</div><blockquote>A smooth, seamless process and the end product/video is something I&rsquo;ll have in my life to cherish forever!</blockquote><figcaption>David &amp; Dennis<span>Grandson &amp; grandad</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. OBJECTIONS -->
+  <section>
+    <div class="wrap narrow">
+      <div class="center reveal"><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
+      <div class="faq reveal">
+        <details><summary>They&rsquo;re not good on camera. Will it feel awkward?</summary><p>Almost everyone says this, even us. We meet beforehand, the questions are gentle, and within a few minutes it feels like a chat on the sofa. If you&rsquo;d rather, we can step out of the room and monitor the cameras remotely.</p></details>
+        <details><summary>Where do you film?</summary><p>In our studio in Motherwell town centre, a living-room set made for unhurried conversations, or in your own home anywhere in the central belt and wider Scotland. We can also film in hospices and care homes.</p></details>
+        <details><summary>Who asks the questions?</summary><p>You choose. A family member can lead the conversation with our support, or one of our interviewers can. Often someone who doesn&rsquo;t know the story draws out the most.</p></details>
+        <details><summary>Will our film be posted online?</summary><p>Never without your permission. Your film is private to your family. A few families kindly let us share short chapters, and that&rsquo;s always their choice.</p></details>
+        <details><summary>What happens on the call?</summary><p>A relaxed, no-pressure 30 minutes with one of our story producers. We talk about who the story is for, what you&rsquo;d love to capture, studio or home, and which film suits you, with clear prices.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FINAL CALL TO ACTION -->
+  <section class="ink final">
+    <div class="wrap reveal">
+      <span class="eyebrow">There&rsquo;s no perfect time</span>
+      <h2>Don&rsquo;t leave it too late to ask.</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Tell us when to ring, and we&rsquo;ll take it from there.</p>
+      <div class="cta-center"><a class="btn btn-primary" href="#story-call">Request my free story call</a><small>Or call us now on <a href="tel:+447888869284">07888 869284</a></small></div>
+    </div>
+  </section>
+
+  </main>
+
+  <div class="foot">
+    <div class="wrap">© 2026 The Memory Room Experience · Brandon Works, 52 Merry Street, Motherwell ML1 1JJ · <a href="/privacy-policy">Privacy</a> · <a href="/terms">Terms</a> · <a href="#" onclick="if(window.mrCookieSettings){mrCookieSettings();}return false;">Cookie settings</a></div>
+  </div>
+
+  <div class="sticky" id="mrf-sticky"><a class="btn btn-primary" href="#story-call">Request my free story call</a></div>
+</div>
+
+<script>
+(function () {
+  /* ============================ CONFIG: EDIT THESE ============================ */
+  var CONFIG = {
+    // GHL > Automation > your workflow > trigger "Inbound Webhook" > copy the URL and paste it here.
+    WEBHOOK_URL: 'PASTE_GHL_INBOUND_WEBHOOK_URL_HERE',
+    // The page people land on after sending the form (page 2 of this funnel).
+    NEXT_PAGE: '/story-call-book'
+  };
+  /* ============================================================================ */
+
+  var form = document.getElementById('mrf-form');
+  if (!form) return;
+  var s1 = document.getElementById('mrf-s1'), s2 = document.getElementById('mrf-s2');
+  var e1 = document.getElementById('mrf-e1'), e2 = document.getElementById('mrf-e2');
+  var submitBtn = document.getElementById('mrf-submit');
+  var qs = new URLSearchParams(location.search);
+  var preview = qs.get('preview') === '1';
+
+  function store(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  function val(name) { var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('input[name="' + name + '"]:not([type=radio])'); return el ? el.value.trim() : ''; }
+
+  // Remember where the visitor came from (ad, campaign, click ID) for the whole visit.
+  var attr = {};
+  try { attr = JSON.parse(read('mr_attr') || '{}'); } catch (e) {}
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { if (qs.get(k)) attr[k] = qs.get(k); });
+  if (!attr.landing_page) attr.landing_page = location.origin + location.pathname;
+  if (!attr.referrer && document.referrer) attr.referrer = document.referrer;
+  store('mr_attr', JSON.stringify(attr));
+
+  // Step 1 -> Step 2
+  document.getElementById('mrf-next').addEventListener('click', function () {
+    if (!val('story_for') || !val('filming_timeline') || !val('filming_location')) { e1.classList.add('show'); return; }
+    e1.classList.remove('show');
+    s1.hidden = true; s2.hidden = false;
+    document.getElementById('mrf-p2').classList.add('on');
+    document.getElementById('mrf-fn').focus({ preventScroll: true });
+    document.getElementById('story-call').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.gtag) gtag('event', 'story_call_form_step_2');
+  });
+  document.getElementById('mrf-back').addEventListener('click', function () {
+    s2.hidden = true; s1.hidden = false;
+    document.getElementById('mrf-p2').classList.remove('on');
+  });
+
+  function fail(msg) { e2.innerHTML = msg; e2.classList.add('show'); submitBtn.disabled = false; submitBtn.textContent = 'Request my call back'; }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    e2.classList.remove('show');
+
+    var d = {
+      first_name: val('first_name'), last_name: val('last_name'),
+      email: val('email').toLowerCase(), phone: val('phone').replace(/[^\d+]/g, ''),
+      story_for: val('story_for'), filming_timeline: val('filming_timeline'), filming_location: val('filming_location'),
+      callback_time: val('callback_time'), callback_days: val('callback_days')
+    };
+    if (!d.first_name || !d.last_name) return fail('Please add your first and last name.');
+    if (!/^(\+?44|0)\d{9,10}$/.test(d.phone)) return fail('Please check your phone number. It should be a UK number, for example 07888 869284.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)) return fail('Please check your email address.');
+    if (!d.callback_time || !d.callback_days) return fail('Please tell us the best time and days to call you.');
+    if (val('company_website')) return; // spam bots fill the hidden field; real people never see it
+
+    // One ID shared by the browser event and the GHL record, so Meta can de-duplicate
+    // if you later add the Conversions API step in the GHL workflow.
+    var eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+    var fbc = cookie('_fbc') || (attr.fbclid ? 'fb.1.' + Date.now() + '.' + attr.fbclid : '');
+    var payload = Object.assign({}, d, attr, {
+      source: 'Story call landing page (Meta ads)',
+      event_id: eventId, fbp: cookie('_fbp'), fbc: fbc,
+      page_url: location.origin + location.pathname,
+      user_agent: navigator.userAgent,
+      submitted_at: new Date().toISOString()
+    });
+
+    function done() {
+      store('mr_lead', JSON.stringify(d));
+      // LEAD EVENT: fired here, on this page, the moment the form is accepted.
+      // window.fbq only exists once the visitor has accepted cookies (site-wide banner).
+      if (window.fbq) fbq('track', 'Lead', { content_name: 'Story call request', content_category: d.story_for }, { eventID: eventId });
+      if (window.gtag) gtag('event', 'generate_lead', { form_name: 'story_call', story_for: d.story_for });
+      // Short pause so the events leave the browser before the page changes.
+      setTimeout(function () { location.href = CONFIG.NEXT_PAGE; }, 450);
+    }
+
+    submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+
+    if (!/^https:\/\//.test(CONFIG.WEBHOOK_URL)) {
+      if (preview) return done();
+      return fail('This form isn&rsquo;t connected yet. Please call us on <a href="tel:+447888869284">07888 869284</a>.');
+    }
+
+    fetch(CONFIG.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); done(); })
+      .catch(function () { fail('Sorry, that didn&rsquo;t send. Please try again, or call us on <a href="tel:+447888869284">07888 869284</a>.'); });
+  });
+
+  // Sticky button on phones: show once the form has scrolled out of view.
+  var sticky = document.getElementById('mrf-sticky'), card = document.getElementById('story-call');
+  if (sticky && card && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { sticky.classList.toggle('show', !en[0].isIntersecting); }, { threshold: 0 }).observe(card);
+  }
+})();
+</script>
