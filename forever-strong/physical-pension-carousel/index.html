@@ -60,6 +60,12 @@ html,body{margin:0;background:var(--iron);color:var(--chalk);font-family:var(--f
 .slide .count{font-family:var(--f-label);font-weight:600;font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
 .slide .count b{color:var(--chalk);font-weight:600}
 .slide .tagline{font-family:var(--f-label);font-weight:600;font-size:28px;letter-spacing:.2em;text-transform:uppercase;color:var(--plate)}
+.slide .foot{align-items:flex-end}
+.slide .brand,.slide .cta span,.slide .cta b{white-space:nowrap}
+.slide .cta{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.slide .cta span{font-family:var(--f-label);font-weight:600;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--plate);line-height:1}
+.slide .cta .bio{color:var(--steel)}
+.slide .cta b{font-family:var(--f-display);font-weight:800;font-size:30px;letter-spacing:.04em;text-transform:uppercase;background:var(--plate);color:var(--iron);padding:20px 28px;border-radius:4px;line-height:1}
 [data-at]{will-change:opacity,transform}
 body.capture{overflow:hidden}
 body.capture .page>*:not(.rail){display:none}
@@ -141,7 +147,7 @@ body.capture .frame.on{display:block}
         </div>
       </div>
       <svg class="art" viewBox="0 0 1080 1350"><g class="g"></g></svg>
-      <div class="foot"><div class="brand"><svg><use href="#dial"/></svg><div>Forever Strong<small>Fitness</small></div></div><div class="tagline" data-at="3.6">Building your physical pension</div></div>
+      <div class="foot"><div class="brand"><svg><use href="#dial"/></svg><div>Forever Strong<small>Fitness</small></div></div><div class="cta" data-at="3.6"><b>Join the waiting list</b><span>Founding offer · First 50 · Link in bio</span></div></div>
     </div></div>
 
   </div>
