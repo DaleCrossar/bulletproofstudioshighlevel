@@ -89,7 +89,7 @@ body.capture .frame.on{display:block}
 <div class="page">
   <span class="kicker">Instagram carousel · 5 animated slides · 1080 × 1350</span>
   <h1>Muscle is your <em>longevity insurance</em></h1>
-  <p>Swipe through the five slides. Each one loops every six seconds and is exported as its own video for posting.</p>
+  <p>Swipe through the five slides. Slides 1 to 4 loop every six seconds and the last one every twelve, and each and is exported as its own video for posting.</p>
   <div class="ctrl">
     <button type="button" id="prev">Previous</button>
     <button type="button" id="next">Next</button>
@@ -150,7 +150,7 @@ body.capture .frame.on{display:block}
 
 <script>
 (function(){
-const DUR=6, GROUND=1130, CHALK='#F2F1EE', STEEL='#9A968F', PLATE='#CC5500', IRON='#0B0B0B', RULE='#2C2A28';
+const DURS=[6,6,6,6,12], DUR=6, GROUND=1130, CHALK='#F2F1EE', STEEL='#9A968F', PLATE='#CC5500', IRON='#0B0B0B', RULE='#2C2A28';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const p=(t,a,b)=>clamp((t-a)/(b-a),0,1);
 const out=x=>1-Math.pow(1-x,3);
@@ -295,12 +295,12 @@ const SCENES=[
 
 const slides=[...document.querySelectorAll('.slide')];
 function render(i,t){
-  const el=slides[i]; t=((t%DUR)+DUR)%DUR;
+  const el=slides[i], D=DURS[i]; t=((t%D)+D)%D;
   el.querySelector('.g').innerHTML=SCENES[i](t);
   el.querySelectorAll('[data-at]').forEach(n=>{const e=out(p(t,+n.dataset.at,+n.dataset.at+.55));
     n.style.opacity=e.toFixed(3);n.style.transform=`translateY(${((1-e)*34).toFixed(1)}px)`});
 }
-window.__render=render;
+window.__render=render; window.__dur=i=>DURS[i];
 window.__capture=i=>{document.body.classList.add('capture');playing=false;
   document.querySelectorAll('.frame').forEach((fr,j)=>fr.classList.toggle('on',j===i));slides[i].style.transform='none'};
 
@@ -326,7 +326,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 frames.forEach(fr=>io.observe(fr));
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
-document.getElementById('pause').onclick=e=>{playing=!playing;if(playing)t0=performance.now()-held*1000;else held=((performance.now()-t0)/1000)%DUR;e.target.textContent=playing?'Pause':'Play'};
+document.getElementById('pause').onclick=e=>{playing=!playing;if(playing)t0=performance.now()-held*1000;else held=((performance.now()-t0)/1000)%DURS[cur];e.target.textContent=playing?'Pause':'Play'};
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 requestAnimationFrame(tick);
 })();
