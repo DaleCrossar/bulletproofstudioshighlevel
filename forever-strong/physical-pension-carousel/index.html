@@ -119,7 +119,8 @@ body.capture .frame.on{display:block}
     <div class="frame"><div class="slide" data-s="2">
       <div class="txt" style="gap:30px">
         <h2 class="h md" data-at="0.15">Because muscle does more than change <em>how you look.</em></h2>
-        <h2 class="h sm" data-at="1.6" style="font-size:44px;line-height:1.12">It helps regulate blood sugar, supports your bones, and helps you stay strong enough to <em>live independently.</em></h2>
+        <h2 class="h sm" data-at="1.6" style="font-size:44px;line-height:1.12">It helps regulate blood sugar, supports your bones, and helps you stay strong enough to <em>live independently as you age.</em></h2>
+        <h2 class="h sm dim" data-at="3.4" style="font-size:40px">And that's only to name a few.</h2>
       </div>
       <svg class="art" viewBox="0 0 1080 1350"><g class="g"></g></svg>
       <div class="foot"><div class="count"><b>03</b> / 05 · Swipe</div></div>
@@ -234,7 +235,7 @@ const SCENES=[
  },
  // 3. carrying the shopping home, no bother
  function(t){
-  const ph=(t%1)/1, x=540, s=1.15;
+  const ph=(t%1)/1, x=540, s=.98;
   const foot=o=>{const q=(ph+o)%1;if(q<.5)return [lerp(58,-58,q/.5),0];const u=(q-.5)/.5;return [lerp(-58,58,sm(u)),30*Math.sin(Math.PI*u)]};
   const hip=[0,180+5*Math.cos(4*Math.PI*ph)], sw=Math.sin(2*Math.PI*ph)*46;
   const shY=hip[1]+150*Math.cos(rad(4)), shX=150*Math.sin(rad(4));
