@@ -140,7 +140,7 @@ body.capture .frame.on{display:block}
         <h2 class="h sm dim" data-at="1.2" style="font-size:40px;line-height:1.12">It can be with weights, resistance bands or even gravity.</h2>
         <h2 class="h sm" data-at="2.3" style="font-size:40px;line-height:1.12">But train your movement patterns to stay strong and <em>keep your independence.</em></h2>
       </div>
-      <svg class="art" viewBox="0 0 1080 1350"><g class="g" transform="translate(118.8 108.6) scale(.78)"></g></svg>
+      <svg class="art" viewBox="0 0 1080 1350"><g class="g" transform="translate(118.8 88.6) scale(.78)"></g></svg>
       <div class="foot"><div class="count"><b>05</b> / 05</div></div>
       <div class="cta" data-at="3.6"><b>Send us a message</b><p>if you'd like to know more about how we can help you get <em>stronger and healthier in 2027.</em></p></div>
     </div></div>
@@ -262,16 +262,34 @@ const SCENES=[
   h+=`<text x="${sx}" y="${GROUND-345}" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" font-size="62" fill="${PLATE}" text-anchor="middle">+${n}</text>`;
   return h;
  },
- // 5. overhead press: strong, and staying that way
+ // 5. three ways to resistance train: weights, bands, gravity
  function(t){
-  const r=rep(t,3), v=sm(p(r.v,.08,.92)), x=540, s=1.0;
-  const hy=lerp(336+26,336+146,v);
-  const F=figure({x,s,hip:[0,186],lean:0,feet:[[46,0],[-46,0]],knee:[1,-1],hands:[[64,hy],[-64,hy]],elbow:[-1,1],farCol:CHALK});
-  const by=GROUND-hy*s, bw=250;
-  let bar=`<line x1="${x-bw}" y1="${f(by)}" x2="${x+bw}" y2="${f(by)}" stroke="${STEEL}" stroke-width="12" stroke-linecap="round"/>`;
-  [-1,1].forEach(d=>{bar+=`<rect x="${f(x+d*(bw-52)-15)}" y="${f(by-74)}" width="30" height="148" rx="10" fill="${PLATE}"/>`+
-    `<rect x="${f(x+d*(bw-16)-11)}" y="${f(by-52)}" width="22" height="104" rx="8" fill="#B24A00"/>`});
-  return ground(x-300,x+300)+F.far+F.near+bar+F.hd;
+  const seg=Math.floor(t/2)%3, u=(t%2)/2, v=sm(.5-.5*Math.cos(2*Math.PI*u)), x=540, s=1.0;
+  const k=sm(p(u,0,.16)), a=sm(p(u,0,.16))*(1-sm(p(u,.86,1)));
+  // each move as {hipY, footX, hand offset from the shoulder}
+  const pose=[
+    w=>({hip:186,foot:46,hand:[64,lerp(26,146,w)]}),
+    w=>({hip:186,foot:46,hand:[lerp(20,152,w),lerp(-36,-8,w)]}),
+    w=>({hip:lerp(186,96,w),foot:66,hand:[12,-36]})
+  ];
+  const cur=pose[seg](v), prev=pose[(seg+2)%3](0);
+  const hip=lerp(prev.hip,cur.hip,k), foot=lerp(prev.foot,cur.foot,k), hd=L2(prev.hand,cur.hand,k), sh=hip+150;
+  const F=figure({x,s,hip:[0,hip],lean:0,feet:[[foot,0],[-foot,0]],knee:[1,-1],hands:[[hd[0],sh+hd[1]],[-hd[0],sh+hd[1]]],elbow:[-1,1],farCol:CHALK});
+  const hy=GROUND-(sh+hd[1])*s, hx=hd[0]*s;
+  let prop='';
+  if(seg===0){const bw=250;
+    prop=`<line x1="${x-bw}" y1="${f(hy)}" x2="${x+bw}" y2="${f(hy)}" stroke="${STEEL}" stroke-width="12" stroke-linecap="round"/>`;
+    [-1,1].forEach(d=>{prop+=`<rect x="${f(x+d*(bw-52)-15)}" y="${f(hy-74)}" width="30" height="148" rx="10" fill="${PLATE}"/>`+
+      `<rect x="${f(x+d*(bw-16)-11)}" y="${f(hy-52)}" width="22" height="104" rx="8" fill="#B24A00"/>`});
+  }else if(seg===1){
+    prop=`<line x1="${f(x-hx)}" y1="${f(hy)}" x2="${f(x+hx)}" y2="${f(hy)}" stroke="${PLATE}" stroke-width="${f(lerp(16,8,v))}" stroke-linecap="round"/>`+
+      [-1,1].map(d=>`<circle cx="${f(x+d*hx)}" cy="${f(hy)}" r="15" fill="${PLATE}"/>`).join('');
+  }else{
+    const d=lerp(0,70,v);
+    prop=[-1,1].map(q=>`<path d="M${x+q*170} ${f(GROUND-330+d)}v90m-22 -26l22 26l22 -26" fill="none" stroke="${PLATE}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  }
+  const name=['Weights','Resistance bands','Gravity'][seg];
+  return ground(x-300,x+300)+F.far+F.near+`<g opacity="${f(a)}">${prop}</g>`+F.hd+label(x,GROUND+56,name,40,PLATE,'middle',a);
  }
 ];
 
