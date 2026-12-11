@@ -10,7 +10,7 @@
   "sat": 1.04,
   "sat_shadow_roll": 0.45,
   "sat_high_roll": 0.25,
-  "skin_pull": 0.55,
+  "skin_pull": 0.3,
   "skin_protect": 0.9,
   "shadow_tint": [
     -0.022,
@@ -30,5 +30,6 @@
   "halation": 0,
   "bloom": 0,
   "grain": 0,
-  "vignette": 0
+  "vignette": 0,
+  "skin_hue": 20.0
 }

@@ -116,6 +116,15 @@ def apply_correction(x, a, m):
         p = m.get("pivot", 0.4); y = p + (y - p) * m["contrast"]
     if m.get("sat", 1) != 1:
         l = luma(y)[..., None]; y = l + (y - l) * m["sat"]
+    if m.get("hue_rot"):  # rotate hue in the Cb/Cr plane (+ = lower scope angle, toward red/magenta; - = toward yellow)
+        l = luma(y)[..., None]; cb = (y[..., 2:3] - l) / 1.8556; cr = (y[..., 0:1] - l) / 1.5748
+        t = math.radians(m["hue_rot"]); c, s_ = math.cos(t), math.sin(t)
+        cb2, cr2 = cb * c + cr * s_, -cb * s_ + cr * c
+        r = l + 1.5748 * cr2; b = l + 1.8556 * cb2; g = (l - 0.2126 * r - 0.0722 * b) / 0.7152
+        y = np.concatenate([r, g, b], -1)
+    if m.get("sat_shadows"):  # extra saturation multiplier weighted to darker skin (jaw, beard, neck)
+        l = luma(y)[..., None]; w = 1 - smooth(0.35, 0.7, l)
+        y = l + (y - l) * (1 + (m["sat_shadows"] - 1) * w)
     if m.get("warm"):
         w = m["warm"]; y = y + np.array([w, w * 0.35, -w])
     if m.get("tint"):

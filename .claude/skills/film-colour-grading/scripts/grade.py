@@ -44,7 +44,7 @@ DEFAULT = dict(
     ),
     density=0.0,           # subtractive density: saturated colours get darker
     skin_protect=0.8,      # 0..1 shields skin hues from hue/density moves
-    skin_hue=28.0,         # degrees target for skin (orange)
+    skin_hue=20.0,         # HSV degrees target for skin (~123° on the vectorscope skin line)
     skin_pull=0.0,         # 0..1 pulls skin hue toward skin_hue
     sat=1.0,
     sat_shadow_roll=0.0,   # desaturate deep shadows

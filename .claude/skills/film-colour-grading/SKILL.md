@@ -98,6 +98,12 @@ A global LUT alone barely shows up on a phone. The cinematic shift comes from
 4. **Faces** (tight window plus skin qualifier): set skin exposure first. Talking-head
    skin should sit around 0.55–0.7 display luma. **Measure it.** If the source is hot, bring
    it *down* and restore saturation. Never just lift.
+   **Skin check (mandatory):** measure the mean skin colour on the vectorscope angle
+   (Cb/Cr, Rec.709). Target is about **123° (skin line), ±3°**. Above about 126° reads orange, below
+   about 118° reads pink. Measure the *shadow side* (jaw, beard, neck) separately: its
+   saturation must not climb more than about 10% over the source, because density plus warm
+   highlights makes dark skin go orange first. Fix it with `hue_rot` (+ toward red) and
+   `sat_shadows` (<1) on the skin-keyed masks.
 5. **Practicals** (window plus highlight key): warm glow only on the lamp. If the glow
    is unwindowed, it catches warm-lit walls and haloes heads.
 6. **Vignette** 0.3 and fine grain, applied last.
