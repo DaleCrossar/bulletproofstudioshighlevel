@@ -37,3 +37,11 @@ Color files.
 | Less orange skin | `skin_pull=0.5`, `temp` down, `hue.red=[6,0.95,0.2]` |
 | Punchier | `contrast=1.35–1.45`, `pivot=0.45` |
 | Softer, nostalgic | `contrast=1.1`, `black=0.06`, `white=0.94`, `grain=0.04` |
+
+## Saved look files (`looks/`)
+- **talking-head-interior.json**: dark studio with warm tungsten practicals, for
+  Rec.709 talking heads. Built on gr-cinema with healthier orange skin (`skin_pull` 0.55),
+  density 0.55, warm highs and teal-grey shadows. First tested on the Forever Strong
+  7 Dec reel clips.
+  Video: `grade.py lut th.cube --look-file looks/talking-head-interior.json --size 65`, then
+  `ffmpeg -i in.mov -vf "lut3d=th.cube:interp=tetrahedral,vignette=angle=0.42,noise=c0s=5:c0f=t" ...`
