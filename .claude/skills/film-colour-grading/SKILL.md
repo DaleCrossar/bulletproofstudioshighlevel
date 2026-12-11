@@ -88,6 +88,41 @@ python3 $S grade in.jpg out.jpg --look-file look.json    # apply the matched loo
   (Film Look Creator or OFX) so they stay resolution-correct.
 - Always show a before/after or a contact sheet to the user, and iterate.
 
+## Masks & secondaries (stage 08): this is what makes it cinematic
+
+A global LUT alone barely shows up on a phone. The cinematic shift comes from
+**shaping light with masks**, after the look:
+1. **Background down** (inverted soft windows around the subjects): about -0.9 stop, sat 0.75, slightly cool.
+2. **Ceiling and floor gradients**: -1 stop, so the frame closes in on the subjects.
+3. **Subjects**: hold or slightly lift them so they separate from the background.
+4. **Faces** (tight window plus skin qualifier): set skin exposure first. Talking-head
+   skin should sit around 0.55–0.7 display luma. **Measure it.** If the source is hot, bring
+   it *down* and restore saturation. Never just lift.
+5. **Practicals** (window plus highlight key): warm glow only on the lamp. If the glow
+   is unwindowed, it catches warm-lit walls and haloes heads.
+6. **Vignette** 0.3 and fine grain, applied last.
+
+Tools (`scripts/secondaries.py`):
+```bash
+python3 scripts/secondaries.py still base.png overlay.jpg --masks m.json --overlay   # check placement
+python3 scripts/secondaries.py still base.png key.png --masks m.json --show-mask "faces ..."  # check key
+python3 scripts/secondaries.py still base.png final.png --masks m.json
+scripts/render_video.sh in.mov look.cube m.json out.mp4 1080 1920   # full video, frame-exact, keeps audio
+```
+Always check the overlay and the key image before rendering. Mask coordinates are
+normalised, so measure the frame (face luma/hue vs background) with numpy first.
+For a locked-off camera, static windows are fine. If the subjects move a lot,
+widen the feathers and let the qualifiers do the tracking.
+Presets: `looks/talking-head-cinematic.json` and `masks/two-seat-studio-vertical.json`.
+
+## Video workflow
+1. Extract frames from the start, middle and end (`ffmpeg -ss T -i in -frames:v 1 -vf scale=W:H f.png`).
+2. Tune the look on a still, then bake it: `grade.py lut look.cube --look-file look.json --size 65`
+   (verify: the LUT and the engine should differ by under 1/255).
+3. Tune the masks on the LUT'd still, checking the overlay and the key.
+4. `render_video.sh`, then deliver a **split-screen** (before on the left half, after on
+   the right half of the same frame) and a side-by-side. Check the frame count matches the source.
+
 ## Calibrating against real posts
 
 `reference-stills/` holds screenshots of the creator's posts, which the user adds.
