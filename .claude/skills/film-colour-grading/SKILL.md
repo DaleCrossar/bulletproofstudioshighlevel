@@ -98,12 +98,21 @@ A global LUT alone barely shows up on a phone. The cinematic shift comes from
 4. **Faces** (tight window plus skin qualifier): set skin exposure first. Talking-head
    skin should sit around 0.55–0.7 display luma. **Measure it.** If the source is hot, bring
    it *down* and restore saturation. Never just lift.
-   **Skin check (mandatory):** measure the mean skin colour on the vectorscope angle
-   (Cb/Cr, Rec.709). Target is about **123° (skin line), ±3°**. Above about 126° reads orange, below
-   about 118° reads pink. Measure the *shadow side* (jaw, beard, neck) separately: its
-   saturation must not climb more than about 10% over the source, because density plus warm
-   highlights makes dark skin go orange first. Fix it with `hue_rot` (+ toward red) and
-   `sat_shadows` (<1) on the skin-keyed masks.
+   **Skin check (mandatory). Match the person's OWN skin, not a textbook target.**
+   - Measure source vs graded skin (`scripts/skin_check.py src.png graded.png`): vectorscope
+     angle, chroma and luma for the lit face, the shadow side (jaw, beard, neck) and the arms.
+   - Keep the hue within ±3° of the person's **own** source angle. The 123° skin line is an
+     average. Fair skin naturally sits pinker (about 116–121°), and pushing it onto the line
+     reads as orange.
+   - Keep luma within about 0.05 of the source. **Darker plus warmer = fake tan.** Don't pull
+     faces down to "add colour"; if the source is hot, fix it with gentle highlight roll-off.
+   - Keep chroma at about 80–100% of the source, and never above it on the shadow side.
+   - Warm highlight tints and cool, dark surrounds both make skin look warmer (simultaneous
+     contrast). Keep `high_tint` small (about 0.015 R) on talking heads, and use `skin_pull=0`
+     unless skin is genuinely off.
+   - Fix tools on skin-keyed masks: `hue_rot` (+ = toward red/pink), `sat_shadows` (<1),
+     `contrast` <1 with a high pivot to soften a heavy shadow side.
+   - Then look at it zoomed in, side by side with the original. The numbers alone aren't enough.
 5. **Practicals** (window plus highlight key): warm glow only on the lamp. If the glow
    is unwindowed, it catches warm-lit walls and haloes heads.
 6. **Vignette** 0.3 and fine grain, applied last.

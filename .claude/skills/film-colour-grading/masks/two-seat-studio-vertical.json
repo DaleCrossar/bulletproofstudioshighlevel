@@ -65,18 +65,18 @@
           "ry": 0.045
         }
       ],
-      "exposure": -0.25,
-      "sat": 0.97,
+      "exposure": 0.05,
+      "sat": 1.0,
       "warm": 0.0,
-      "contrast": 1.05,
-      "pivot": 0.6,
+      "contrast": 0.92,
+      "pivot": 0.7,
       "tint": [
         0,
         0,
         0
       ],
       "sat_shadows": 0.8,
-      "hue_rot": 4
+      "hue_rot": 6
     },
     {
       "name": "arms & hands (skin key, subjects only)",
@@ -99,10 +99,10 @@
           "ry": 0.07
         }
       ],
-      "exposure": -0.15,
+      "exposure": 0.05,
       "sat": 1.0,
-      "sat_shadows": 0.82,
-      "hue_rot": 5
+      "sat_shadows": 0.78,
+      "hue_rot": 7
     },
     {
       "name": "practical lamp",
