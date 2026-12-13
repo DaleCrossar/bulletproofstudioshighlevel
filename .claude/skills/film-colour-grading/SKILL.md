@@ -36,6 +36,7 @@ what defines this creator's look and where each claim comes from.
 
 Full Resolve node values: `references/resolve-node-recipes.md`.
 Look recipes and when to use each: `references/look-library.md`.
+Finishing effects (Contrast Pop, Halation, Radial Blur): settings, when to use each and how not to overdo it are in `references/effects.md`.
 
 ## Signature traits to reproduce
 
@@ -115,7 +116,10 @@ A global LUT alone barely shows up on a phone. The cinematic shift comes from
    - Then look at it zoomed in, side by side with the original. The numbers alone aren't enough.
 5. **Practicals** (window plus highlight key): warm glow only on the lamp. If the glow
    is unwindowed, it catches warm-lit walls and haloes heads.
-6. **Vignette** 0.3 and fine grain, applied last.
+6. **Effects** (`references/effects.md`): `contrast_pop` 0.3–0.4 with skin protected,
+   then `halation` (threshold 0.8 or higher on talking heads), and `radial_blur` with `keys` only for
+   transitions and impact moments.
+7. **Vignette** 0.3 and fine grain, applied last.
 
 Tools (`scripts/secondaries.py`):
 ```bash

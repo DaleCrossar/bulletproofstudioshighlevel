@@ -134,6 +134,58 @@ def apply_correction(x, a, m):
         y = y + (bl - y) * m["soften"]
     return np.clip(x + (y - x) * a3, 0, 1)
 
+# ---------------------------------------------------------------------------
+# Finishing effects (stage 09). See references/effects.md for when/how much.
+# ---------------------------------------------------------------------------
+def _cfg(v, defaults):
+    """Accept a bare number (amount) or a dict of settings."""
+    d = dict(defaults)
+    if isinstance(v, dict): d.update(v)
+    else: d["amount"] = float(v)
+    return d
+
+def contrast_pop(x, v, M):
+    """Midtone local contrast ('punch' without crushing): boost luma detail around a
+    medium blur, weighted to midtones, and leave shadows, highlights and (optionally) skin alone."""
+    c = _cfg(v, dict(amount=0.35, radius=0.006, skin_protect=0.7))
+    y = luma(x)
+    detail = y - blur1(y, c["radius"] * math.hypot(M.W, M.H))
+    w = np.clip(4 * y * (1 - y), 0, 1) ** 1.5                      # midtone bell: blacks/whites untouched
+    if c["skin_protect"]:
+        w = w * (1 - c["skin_protect"] * qualifier(x, "skin", {"hue": 20, "hue_width": 24}, M.W))
+    y2 = np.clip(y + c["amount"] * 2.0 * detail * w, 1e-4, 1)
+    return np.clip(x * (y2 / np.maximum(y, 1e-4))[..., None], 0, 1)  # luma ratio: no hue shift
+
+def halation(x, v, M):
+    """Film halation: red-orange glow bleeding from bright edges (light scattering
+    back through the red layer). Tight red core and a wider, weaker orange spread."""
+    c = _cfg(v, dict(amount=0.2, threshold=0.65, radius=0.006, color=[1.0, 0.28, 0.08]))
+    lin = to_lin(x); y = luma(lin)
+    hm = np.clip((y - c["threshold"]) / max(1 - c["threshold"], 1e-3), 0, 1)
+    d = math.hypot(M.W, M.H)
+    g = 0.65 * blur1(hm, c["radius"] * d) + 0.35 * blur1(hm, c["radius"] * 3 * d)
+    g = np.clip(g - hm * 0.6, 0, 1)                                 # glow around, not on top of, the source
+    return to_srgb(lin + g[..., None] * np.array(c["color"]) * c["amount"])
+
+def radial_blur(x, v, M, frame=0):
+    """Zoom/radial blur: sharp centre, streaking outward. Use for transitions and impact
+    moments. 'keys' animates the amount by frame: [[frame, amount], ...] (linear)."""
+    c = _cfg(v, dict(amount=0.04, cx=0.5, cy=0.5, inner=0.25, samples=10, keys=None))
+    amt = c["amount"]
+    if c["keys"]:
+        k = np.array(c["keys"], dtype=float); amt = float(np.interp(frame, k[:, 0], k[:, 1]))
+    if amt <= 1e-4: return x
+    H, W = x.shape[:2]; im = Image.fromarray((x * 255).astype(np.uint8))
+    acc = np.zeros_like(x); px, py = c["cx"] * W, c["cy"] * H
+    for i in range(c["samples"]):
+        s = 1 + amt * i / max(c["samples"] - 1, 1)
+        acc += np.asarray(im.transform((W, H), Image.AFFINE, (1 / s, 0, px - px / s, 0, 1 / s, py - py / s),
+                                       resample=Image.BILINEAR), dtype=np.float32) / 255
+    acc /= c["samples"]
+    r = np.hypot((M.u - c["cx"]) * M.aspect, M.v - c["cy"]) / 0.7
+    mask = smooth(c["inner"], c["inner"] + 0.45, r)[..., None]
+    return np.clip(x + (acc - x) * mask, 0, 1)
+
 def process(x, M, seed=0):
     cfg = M.cfg; W = M.W
     for m in cfg["masks"]:
@@ -148,11 +200,12 @@ def process(x, M, seed=0):
             x = to_srgb(lin + g * col * m["glow"])
             continue
         x = apply_correction(x, a, m)
+    if cfg.get("contrast_pop"):
+        x = contrast_pop(x, cfg["contrast_pop"], M)
     if cfg.get("halation"):
-        lin = to_lin(x); y = luma(lin)
-        hm = np.clip((y - 0.6) / 0.4, 0, 1)
-        g = blur1(hm, 0.008 * math.hypot(M.W, M.H))
-        x = to_srgb(lin + g[..., None] * np.array([1.0, 0.3, 0.1]) * cfg["halation"])
+        x = halation(x, cfg["halation"], M)
+    if cfg.get("radial_blur"):
+        x = radial_blur(x, cfg["radial_blur"], M, seed)
     if cfg.get("vignette"):
         r = np.hypot((M.u - 0.5) * 2, (M.v - 0.5) * 2 / 1.0) / math.sqrt(2)
         x = x * (1 - cfg["vignette"] * np.clip(r, 0, 1) ** 2.0)[..., None]
