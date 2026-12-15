@@ -46,6 +46,18 @@ SETS["bib12"] = dict(event="BATTLE IN BELHAVEN 12", date="FIGHT NIGHT", shots=[
  ("19_bordeaux", "Nathan_21of204.jpg", "ENTER", ("#0d0006", "#6e0f36", "#ffd8e8"), "#ff2e6e", ("zoom", 0), (0.5, 0.45), "bottom"),
  ("20_indigo_night", "Marc_119of170.jpg", "THE RING", ("#03001a", "#2b2aa8", "#e2e6ff"), "#7c83ff", ("dir", 0), (0.42, 0.5), "top"),
 ])
+SETS["ro2"] = dict(event="RIVALS OPEN 2", date="TOURNAMENT", shots=[
+ ("21_coral_kick", "RO_327.jpg", "KICK", ("#120403", "#d2452f", "#ffe6d9"), "#ff7a5c", ("dir", 0), (0.5, 0.5), ("behind", 0.13, 0.94)),
+ ("22_cobalt_gold_winner", "RO_398.jpg", "WINNER", ("#00062b", "#1d3fbf", "#fff1c2"), "#ffc93c", ("zoom", 0), (0.5, 0.45), "bottom"),
+ ("23_mint_grin", "RO_212.jpg", "GRIN", ("#001410", "#1f8f78", "#e8fff8"), "#7dffd6", ("dir", 0), (0.55, 0.45), "top"),
+ ("24_rust_rivals", "RO_163.jpg", "RIVALS", ("#120600", "#9a3d0c", "#ffe2c4"), "#ff8a2b", ("zoom", 0), (0.45, 0.45), "vertical"),
+ ("25_electric_lilac", "RO_510.jpg", "IMPACT", ("#0c0018", "#7a3bd1", "#f4e9ff"), "#d7a8ff", ("zoom", 0), (0.45, 0.4), "bottom"),
+ ("26_silver_respect", "RO_559.jpg", "RESPECT", ("#050505", "#6b6b6b", "#f5f5f5"), "#ffffff", ("dir", 15), (0.5, 0.45), "bottom"),
+ ("27_scarlet_champions", "RO_635.jpg", "CHAMPIONS", ("#140000", "#b0001e", "#ffe0e4"), "#ff2847", ("dir", -15), (0.5, 0.5), "top"),
+ ("28_steel_cyan_strike", "RO_200.jpg", "STRIKE", ("#00090f", "#155e75", "#e6fbff"), "#22d3ee", ("dir", 0), (0.5, 0.45), "bottom"),
+ ("29_brass_pressure", "RO_675.jpg", "PRESSURE", ("#0d0800", "#8c6418", "#fff4d6"), "#ffcf4a", ("zoom", 0), (0.55, 0.45), "top"),
+ ("30_olive_still", "RO_382.jpg", "STILL", ("#070a02", "#55632a", "#f1f6dc"), "#c6e05a", ("dir", 0), (0.5, 0.45), ("behind", 0.22, 0.9)),
+])
 CFG = SETS[SET]; SHOTS = CFG["shots"]
 
 def crop45(img, fx, fy):

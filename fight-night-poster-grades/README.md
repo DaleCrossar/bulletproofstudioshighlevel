@@ -57,3 +57,22 @@ python3 grade.py <raw_dir> <out_dir> bib12
 ```
 
 In `<raw_dir>`, the source photos must use the file names in the script's `SETS` table. The bib12 names are renamed locally, for example `Marc_153of170.jpg`.
+
+## Rivals Open 2 (posters 21–30)
+
+Source: `/Rivals/Rivals open2/Photos/3. Adults` (305 photos; every 5th sampled).
+
+| # | Look | Title | Frame |
+|---|------|-------|-------|
+| 21 | Coral | KICK | Rivals open (327 of 688) |
+| 22 | Cobalt + gold | WINNER | Rivals open (398 of 688) |
+| 23 | Mint | GRIN | Rivals open (212 of 688) |
+| 24 | Rust | RIVALS | Rivals open (163 of 688) |
+| 25 | Electric lilac | IMPACT | Rivals open (510 of 688) |
+| 26 | Silver mono | RESPECT | Rivals open (559 of 688) |
+| 27 | Scarlet | CHAMPIONS | Rivals open (635 of 688) |
+| 28 | Steel cyan | STRIKE | Rivals open (200 of 688) |
+| 29 | Brass | PRESSURE | Rivals open (675 of 688) |
+| 30 | Olive | STILL | Rivals open (382 of 688) |
+
+Re-run: `python3 grade.py <raw_dir> ro2 ro2` (raw files named `RO_<n>.jpg`).
