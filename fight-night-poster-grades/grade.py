@@ -8,7 +8,7 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 from rembg import remove, new_session
 
-RAW = Path(sys.argv[1]); OUT = Path(sys.argv[2])
+RAW = Path(sys.argv[1]); OUT = Path(sys.argv[2]); SET = sys.argv[3] if len(sys.argv) > 3 else "bib11"
 (OUT / "posters").mkdir(parents=True, exist_ok=True)
 (OUT / "grades").mkdir(parents=True, exist_ok=True)
 W, H = 2160, 2700
@@ -21,7 +21,8 @@ SESSION = new_session("u2net_human_seg")
 def hx(h): h = h.lstrip("#"); return np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], np.float32)
 
 # name, file, title, look (shadow, mid, high), accent, blur, focus(x,y), title layout
-SHOTS = [
+SETS = {}
+SETS["bib11"] = dict(event="BATTLE IN BELHAVEN 11", date="FIGHT NIGHT  07.06.2026", shots=[
  ("01_crimson_champ", "dale pics81.JPG", "CHAMP", ("#0a0000", "#b0101a", "#ffd9c8"), "#ff2a2a", ("dir", 0), (0.5, 0.42), ("behind", 0.14, 0.94)),
  ("02_electric_blue", "lew pics11.JPG", "RIVALS", ("#00030f", "#1446ff", "#d8f0ff"), "#4fd2ff", ("zoom", 0), (0.5, 0.40), "vertical"),
  ("03_acid_green", "lew pics162.JPG", "WAR", ("#010800", "#2f8a00", "#e9ffb0"), "#b6ff00", ("dir", 15), (0.62, 0.45), ("behind", 0.30, 0.94)),
@@ -32,7 +33,20 @@ SHOTS = [
  ("08_teal_focus", "lew pics342.JPG", "FOCUS", ("#000a0a", "#0a7a78", "#dcfff8"), "#00ffd5", ("dir", 0), (0.55, 0.45), "bottom"),
  ("09_ultraviolet", "lew pics192.JPG", "CLINCH", ("#06000f", "#5a18c8", "#eadcff"), "#a46bff", ("zoom", 0), (0.5, 0.45), ("behind", 0.13, 0.94)),
  ("10_mono_red", "lew pics867.JPG", "SHOWTIME", ("#000000", "#6e6e6e", "#ffffff"), "#ff1e1e", ("dir", 10), (0.5, 0.42), "top"),
-]
+])
+SETS["bib12"] = dict(event="BATTLE IN BELHAVEN 12", date="FIGHT NIGHT", shots=[
+ ("11_cyanotype", "Marc_153of170.jpg", "MAIN EVENT", ("#00101f", "#1b5fa8", "#eef6ff"), "#9fd3ff", ("zoom", 0), (0.5, 0.42), "top"),
+ ("12_chrome_yellow", "Marc_84of170.jpg", "12", ("#000000", "#7a7a7a", "#ffffff"), "#ffe600", ("dir", 0), (0.55, 0.45), ("behind", 0.22, 0.52)),
+ ("13_tobacco_sepia", "Marc_46of170.jpg", "CORNER", ("#0d0703", "#7a4a22", "#f7e3c6"), "#f3d3a2", ("dir", 20), (0.45, 0.5), "top"),
+ ("14_toxic_yellow", "Fight7_82of90.jpg", "BELIEVE", ("#0a0900", "#8f7f00", "#fffbd6"), "#fff200", ("zoom", 0), (0.5, 0.42), "bottom"),
+ ("15_lava_heatmap", "Fight7_64of90.jpg", "GRIT", ("#0a0000", "#c41e00", "#ffe94a"), "#ffe600", ("dir", 0), (0.5, 0.5), "bottom"),
+ ("16_ice", "Fight8_41of81.jpg", "GUARD UP", ("#000814", "#3f7396", "#f2fcff"), "#bff3ff", ("dir", -25), (0.5, 0.45), "bottom"),
+ ("17_emerald", "Kyle_22of215.jpg", "READY", ("#000d06", "#0b7a46", "#dbffec"), "#00ff88", ("dir", 0), (0.5, 0.42), ("behind", 0.22, 0.94)),
+ ("18_riso_halftone", "Pre_2of6.jpg", "LIVE", ("#14146b", "#ff4f9a", "#fff2f7"), "#3d5afe", ("dir", 0), (0.42, 0.5), "top"),
+ ("19_bordeaux", "Nathan_21of204.jpg", "ENTER", ("#0d0006", "#6e0f36", "#ffd8e8"), "#ff2e6e", ("zoom", 0), (0.5, 0.45), "bottom"),
+ ("20_indigo_night", "Marc_119of170.jpg", "THE RING", ("#03001a", "#2b2aa8", "#e2e6ff"), "#7c83ff", ("dir", 0), (0.42, 0.5), "top"),
+])
+CFG = SETS[SET]; SHOTS = CFG["shots"]
 
 def crop45(img, fx, fy):
     w, h = img.size; t = W / H
@@ -74,6 +88,19 @@ def grade(a, look):
     out += rng.normal(0, 7, (H, W, 1)).astype(np.float32)
     return np.clip(out, 0, 255)
 
+def halftone(g, look, cell=18):
+    lum = (g @ np.array([.2126, .7152, .0722], np.float32)) / 255
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    c, s_ = math.cos(math.radians(45)), math.sin(math.radians(45))
+    u = ((xx * c + yy * s_) % cell) / cell - .5; v = ((-xx * s_ + yy * c) % cell) / cell - .5
+    dot = np.sqrt(u * u + v * v)  # 0..0.7
+    ink = (dot < (1 - lum) * 0.62).astype(np.float32)
+    ink = cv2.GaussianBlur(ink, (0, 0), 0.8)[..., None]
+    paper, inkc = hx(look[2]), hx(look[0]); mid = hx(look[1])
+    base = paper * (1 - ink) + inkc * ink
+    tint = np.clip(lum * 1.6, 0, 1)[..., None] * (1 - lum[..., None])
+    return np.clip(base * (1 - 0.55 * tint) + mid * 0.55 * tint, 0, 255)
+
 def fit_font(path, text, width, max_size=2400):
     lo, hi = 20, max_size
     while lo < hi:
@@ -96,7 +123,7 @@ def title_layer(text, accent, layout):
         return lay
     f = fit_font(TITLE_I if layout == "top" else TITLE, text, int(W * tw)); b = f.getbbox(text)
     th = b[3] - b[1]
-    y = {"behind": H * ty - th / 2, "top": 190, "bottom": H - th - 260}[layout]
+    y = {"behind": H * ty - th / 2, "top": 190, "bottom": H - th - 430}[layout]
     d.text(((W - (b[2] - b[0])) / 2 - b[0], y - b[1]), text, font=f, fill=col)
     return lay
 
@@ -110,10 +137,10 @@ def micrographics(img, name, src, accent, title):
         d.line([(x - 26, y), (x + 26, y)], fill=wh, width=3); d.line([(x, y - 26), (x, y + 26)], fill=wh, width=3)
         d.ellipse([x - 12, y - 12, x + 12, y + 12], outline=wh, width=2)
     # top info strip
-    d.text((M + 50, M - 16), "RIVALS // BATTLE IN BELHAVEN 11", font=bd, fill=wh)
-    d.text((W - M - 50 - d.textlength("FIGHT NIGHT  07.06.2026", font=sm), M - 12), "FIGHT NIGHT  07.06.2026", font=sm, fill=wh)
+    d.text((M + 50, M - 16), f"RIVALS // {CFG['event']}", font=bd, fill=wh)
+    d.text((W - M - 50 - d.textlength(CFG["date"], font=sm), M - 12), CFG["date"], font=sm, fill=wh)
     # spec table bottom-left
-    rows = [("EVENT", "BATTLE IN BELHAVEN 11"), ("PROMO", "RIVALS"), ("FRAME", src.replace(" ", "_").upper()),
+    rows = [("EVENT", CFG["event"]), ("PROMO", "RIVALS"), ("FRAME", src.replace(" ", "_").upper()),
             ("LOOK", name.split("_", 1)[1].replace("_", " ").upper()), ("STUDIO", "BULLETPROOF STUDIOS")]
     y0 = H - M - 70 - len(rows) * 40
     d.line([(M + 50, y0 - 18), (M + 560, y0 - 18)], fill=ac, width=4)
@@ -129,11 +156,11 @@ def micrographics(img, name, src, accent, title):
         yy = 420 + i * 30; L = 30 if i % 5 == 0 else 14
         d.line([(M - 30, yy), (M - 30 + L, yy)], fill=wh, width=2)
     side = Image.new("RGBA", (1400, 40), (0, 0, 0, 0))
-    ImageDraw.Draw(side).text((0, 0), f"■ {title} ■ FRAME {rnd.randrange(100, 999)} ■ 4:5 ■ ISO GRADE ■ NO.{name[:2]} OF 10", font=xs, fill=wh + (255,))
+    ImageDraw.Draw(side).text((0, 0), f"■ {title} ■ FRAME {rnd.randrange(100, 999)} ■ 4:5 ■ ISO GRADE ■ NO.{name[:2]}", font=xs, fill=wh + (255,))
     img.alpha_composite(side.rotate(-90, expand=True), (W - M + 4, 430))
     # crosshair near subject + accent square
     d.rectangle([M + 50, 300, M + 80, 330], fill=ac)
-    d.text((M + 100, 300), f"{name[:2]}/10", font=sm, fill=wh)
+    d.text((M + 100, 300), f"NO.{name[:2]}", font=sm, fill=wh)
 
 for name, src, title, look, accent, (bk, ba), (fx, fy), layout in SHOTS:
     img = crop45(ImageOps.exif_transpose(Image.open(RAW / src)).convert("RGB"), fx, fy)
@@ -142,6 +169,7 @@ for name, src, title, look, accent, (bk, ba), (fx, fy), layout in SHOTS:
     blurred = motion_blur(a, bk, ba)
     comp = a * m + blurred * (1 - m)
     g = grade(comp, look)
+    if "halftone" in name: g = halftone(g, look)
     Image.fromarray(g.astype(np.uint8)).save(OUT / "grades" / f"{name}.jpg", quality=93)
     bg = Image.fromarray(g.astype(np.uint8)).convert("RGBA")
     tl = title_layer(title, accent, layout)
