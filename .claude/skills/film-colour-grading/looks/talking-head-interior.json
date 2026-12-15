@@ -1,0 +1,18 @@
+{
+  "base": "gr-cinema",
+  "exposure": 0.1,
+  "temp": 0.04,
+  "contrast": 1.24,
+  "pivot": 0.4,
+  "black": 0.028,
+  "white": 0.965,
+  "density": 0.55,
+  "sat": 1.06,
+  "skin_pull": 0.55,
+  "skin_protect": 0.9,
+  "shadow_tint": [-0.016, 0.004, 0.02],
+  "mid_tint": [0.004, 0.0, -0.006],
+  "high_tint": [0.026, 0.01, -0.022],
+  "halation": 0.28, "halation_threshold": 0.72,
+  "vignette": 0.15, "grain": 0.012
+}

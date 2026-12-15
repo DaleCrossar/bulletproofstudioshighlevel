@@ -1,0 +1,139 @@
+{
+  "masks": [
+    {
+      "name": "background (outside subjects)",
+      "shape": "union",
+      "invert": true,
+      "feather": 0.28,
+      "parts": [
+        {
+          "cx": 0.305,
+          "cy": 0.53,
+          "rx": 0.2,
+          "ry": 0.2
+        },
+        {
+          "cx": 0.75,
+          "cy": 0.56,
+          "rx": 0.21,
+          "ry": 0.23
+        }
+      ],
+      "exposure": -0.95,
+      "sat": 0.75,
+      "tint": [
+        -0.01,
+        0.0,
+        0.012
+      ]
+    },
+    {
+      "name": "ceiling",
+      "shape": "gradient",
+      "y0": 0.0,
+      "y1": 0.25,
+      "invert": true,
+      "exposure": -1.0,
+      "sat": 0.6
+    },
+    {
+      "name": "floor",
+      "shape": "gradient",
+      "y0": 0.66,
+      "y1": 0.97,
+      "exposure": -1.1,
+      "sat": 0.7
+    },
+    {
+      "name": "faces (window + skin key)",
+      "shape": "union",
+      "feather": 0.35,
+      "qualifier": "skin",
+      "hue": 20,
+      "hue_width": 24,
+      "parts": [
+        {
+          "cx": 0.307,
+          "cy": 0.384,
+          "rx": 0.062,
+          "ry": 0.04
+        },
+        {
+          "cx": 0.728,
+          "cy": 0.385,
+          "rx": 0.07,
+          "ry": 0.045
+        }
+      ],
+      "exposure": 0.05,
+      "sat": 1.0,
+      "warm": 0.0,
+      "contrast": 0.92,
+      "pivot": 0.7,
+      "tint": [
+        0,
+        0,
+        0
+      ],
+      "sat_shadows": 0.8,
+      "hue_rot": 6
+    },
+    {
+      "name": "arms & hands (skin key, subjects only)",
+      "shape": "union",
+      "feather": 0.3,
+      "qualifier": "skin",
+      "hue": 20,
+      "hue_width": 24,
+      "parts": [
+        {
+          "cx": 0.305,
+          "cy": 0.5,
+          "rx": 0.2,
+          "ry": 0.06
+        },
+        {
+          "cx": 0.75,
+          "cy": 0.46,
+          "rx": 0.22,
+          "ry": 0.07
+        }
+      ],
+      "exposure": 0.05,
+      "sat": 1.0,
+      "sat_shadows": 0.78,
+      "hue_rot": 7
+    },
+    {
+      "name": "practical lamp",
+      "shape": "ellipse",
+      "cx": 0.066,
+      "cy": 0.356,
+      "rx": 0.05,
+      "ry": 0.035,
+      "feather": 0.3,
+      "qualifier": "highlights",
+      "lo": 0.55,
+      "hi": 0.85,
+      "glow": 1.2,
+      "glow_radius": 0.01,
+      "glow_color": [
+        1.0,
+        0.5,
+        0.18
+      ]
+    }
+  ],
+  "halation": {
+    "amount": 0.22,
+    "threshold": 0.82,
+    "radius": 0.004
+  },
+  "vignette": 0.3,
+  "grain": 0.018,
+  "contrast_pop": {
+    "amount": 0.4,
+    "radius": 0.006,
+    "skin_protect": 0.75
+  }
+}
