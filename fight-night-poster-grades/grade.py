@@ -58,6 +58,13 @@ SETS["ro2"] = dict(event="RIVALS OPEN 2", date="TOURNAMENT", shots=[
  ("29_brass_pressure", "RO_675.jpg", "PRESSURE", ("#0d0800", "#8c6418", "#fff4d6"), "#ffcf4a", ("zoom", 0), (0.55, 0.45), "top"),
  ("30_olive_still", "RO_382.jpg", "STILL", ("#070a02", "#55632a", "#f1f6dc"), "#c6e05a", ("dir", 0), (0.5, 0.45), ("behind", 0.22, 0.9)),
 ])
+SETS["bib12_action"] = dict(event="BATTLE IN BELHAVEN 12", date="FIGHT NIGHT", shots=[
+ ("31_blood_orange", "Nathan_143of204.jpg", "SWING", ("#1a0500", "#ff5a0a", "#fff6e8"), "#ff6a00", ("dir", 0), (0.5, 0.45), "top"),
+ ("32_pacific", "Fight8_25of81.jpg", "LOCKED IN", ("#000a14", "#1a86ad", "#f0fcff"), "#3ad1ff", ("dir", 0), (0.5, 0.4), "bottom"),
+ ("33_hot_pink_war", "Fight7_46of90.jpg", "WAR", ("#12000a", "#c2186b", "#ffe3f1"), "#ff3d9a", ("zoom", 0), (0.5, 0.4), ("behind", 0.2, 0.9)),
+ ("34_crimson_noir", "Fight7_28of90.jpg", "CLINCH", ("#080000", "#7d0a0a", "#ffe9e0"), "#ff3b30", ("dir", 0), (0.5, 0.45), "bottom"),
+ ("35_acid_lime", "Nathan_62of204.jpg", "HOOK", ("#030800", "#4f7d00", "#f4ffd9"), "#b6ff00", ("dir", -15), (0.5, 0.42), "bottom"),
+])
 CFG = SETS[SET]; SHOTS = CFG["shots"]
 
 def crop45(img, fx, fy):

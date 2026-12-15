@@ -76,3 +76,15 @@ Source: `/Rivals/Rivals open2/Photos/3. Adults` (305 photos; every 5th sampled).
 | 30 | Olive | STILL | Rivals open (382 of 688) |
 
 Re-run: `python3 grade.py <raw_dir> ro2 ro2` (raw files named `RO_<n>.jpg`).
+
+## Battle In Belhaven 12 — action set (posters 31–35)
+
+| # | Look | Title | Frame |
+|---|------|-------|-------|
+| 31 | Blood orange | SWING | Nathan 143 of 204 |
+| 32 | Pacific | LOCKED IN | Fight 8, 25 of 81 |
+| 33 | Hot pink | WAR | Fight 7, 46 of 90 |
+| 34 | Crimson noir | CLINCH | Fight 7, 28 of 90 |
+| 35 | Acid lime | HOOK | Nathan 62 of 204 |
+
+Re-run: `python3 grade.py <raw12_dir> bib12-action bib12_action`.
