@@ -160,7 +160,7 @@ def micrographics(img, name, src, accent, title):
     d.text((W - M - 50 - d.textlength(CFG["date"], font=sm), M - 12), CFG["date"], font=sm, fill=wh)
     # spec table bottom-left
     rows = [("EVENT", CFG["event"]), ("PROMO", "RIVALS"), ("FRAME", src.replace(" ", "_").upper()),
-            ("LOOK", name.split("_", 1)[1].replace("_", " ").upper()), ("STUDIO", "BULLETPROOF STUDIOS")]
+            ("LOOK", name.split("_", 1)[1].replace("_", " ").upper()), ("STUDIO", "RED COLLAR STUDIOS")]
     y0 = H - M - 70 - len(rows) * 40
     d.line([(M + 50, y0 - 18), (M + 560, y0 - 18)], fill=ac, width=4)
     for i, (k, v) in enumerate(rows):
