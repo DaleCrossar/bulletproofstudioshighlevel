@@ -34,6 +34,12 @@ techniques. They do not copy any one creator's project file.
      to use it and how to build it.
    - `references/edit-structure.md`: pacing, beat sync, sound design and a
      numbered breakdown template.
+   - `references/breakdown-snowboard-flow-edit.md`: a frame-by-frame breakdown of
+     a real After Effects breakdown reel. It covers 10 named effects (CC Ball
+     Action, Pixel Sorter, S_Hotspots, Mosaic, Stretch Wipe, S_Shake, Dust
+     Overlay, Minimax, One Framers, Trapcode Particular), with timestamps,
+     recipes, free alternatives, the B&W + HUD look and the numbered-list post
+     format.
 4. **Output format.** For a breakdown or plan, use the numbered template in
    `edit-structure.md` (timestamp → shot → effect ID → settings → SFX). For a
    single effect, give numbered steps for the user's tool plus exact starting
@@ -72,6 +78,6 @@ techniques. They do not copy any one creator's project file.
 ## Attribution
 
 Prompted by an After Effects breakdown reel by stproductions_co (Instagram reel
-DhLjR5XBgUf), which breaks down a snowboarding edit by @furyssv. The reel's
-frames could not be read here, so the recipes are standard industry techniques
-that fit that style. They are not a frame-by-frame copy of the reel.
+DhLjR5XBgUf), which breaks down a snowboarding edit by @furyssv. That reel is
+analysed frame by frame in `references/breakdown-snowboard-flow-edit.md`. The
+other libraries are general industry techniques.
